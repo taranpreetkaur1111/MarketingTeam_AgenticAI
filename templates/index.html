@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORACLE LENS | Marketing Automation Pipeline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style_updated.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-left">
+        <div class="logo-hex">
+            <svg viewBox="0 0 50 50" width="42" height="42">
+                <polygon points="25,3 45,14 45,36 25,47 5,36 5,14"
+                         fill="#1e3a5f" stroke="#06b6d4" stroke-width="1.5"/>
+                <text x="25" y="29" text-anchor="middle" fill="#60a5fa"
+                      font-family="JetBrains Mono" font-size="11" font-weight="700">OL</text>
+            </svg>
+        </div>
+        <div class="header-titles">
+            <h1>ORACLE LENS</h1>
+            <p class="header-sub">MARKETING AUTOMATION v3 · RESEARCH · PACKAGE · PUBLISH · LEARN</p>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="header-badge badge-blue">ALGO RESEARCH</span>
+        <span class="header-badge badge-green">GUARDRAILS</span>
+        <span class="header-badge badge-purple">STRUCTURED PACKAGES</span>
+    </div>
+</header>
+
+<div class="header-sep"></div>
+
+<div class="main-layout">
+    <aside class="panel-left">
+        <div class="section-header">
+            <span class="section-title">CAMPAIGN BRIEF</span>
+        </div>
+
+        <label class="field-label">WHAT ARE YOU MARKETING?</label>
+        <textarea id="summary" class="text-area" rows="4" placeholder="Describe your product/service...">Oracle Lens is an AI-powered software development platform that uses a team of specialized AI agents to autonomously plan, develop, review, test, and deploy code changes. It features persistent memory that learns from every project, so the team gets smarter over time.</textarea>
+
+        <label class="field-label">TARGET AUDIENCE</label>
+        <input type="text" id="target-audience" class="text-input" placeholder="e.g. SaaS CTOs..."
+               value="Software engineering leaders, CTOs, and dev team managers at mid-size companies">
+
+        <div class="section-header" style="margin-top:12px;">
+            <span class="section-title">EDITABLE CONTEXT</span>
+            <span class="section-sub">Change positioning without code edits</span>
+        </div>
+
+        <label class="field-label">CAMPAIGN CONTEXT / POSITIONING</label>
+        <textarea id="campaign-context" class="text-area" rows="4" placeholder="Optional framing for this run, e.g. focus on time-series forecasting for utilities, VPP orchestration, or another narrative."></textarea>
+
+        <label class="field-label">MANUAL GUARDRAIL OVERRIDES</label>
+        <textarea id="guardrail-overrides" class="text-area" rows="4" placeholder="Optional non-negotiables, forbidden claims, tone limits, mandatory language, regulated-industry constraints, etc."></textarea>
+
+        <label class="field-label">VIDEO CONTEXT / CREATIVE DIRECTION</label>
+        <textarea id="video-context" class="text-area" rows="4" placeholder="Optional video framing, e.g. utility VPP explainer, forecasting dashboard walkthrough, buyer persona, or creative direction."></textarea>
+
+        <div class="checkbox-group" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+                <label class="field-label">VIDEO DURATION</label>
+                <input type="text" id="video-duration" class="text-input" placeholder="e.g. 30s, 45s, 60s">
+            </div>
+            <div>
+                <label class="field-label">VIDEO FORMAT</label>
+                <input type="text" id="video-format" class="text-input" placeholder="e.g. 9:16 explainer, talking head, demo walkthrough">
+            </div>
+        </div>
+
+        <label class="field-label">PROMPT OVERRIDES (JSON)</label>
+        <textarea id="prompt-overrides" class="text-area" rows="6" placeholder='{"video_script":"Custom prompt text..."}'></textarea>
+
+        <div class="section-header" style="margin-top:12px;">
+            <span class="section-title">PLATFORMS</span>
+        </div>
+        <div class="checkbox-group">
+            <label class="cb"><input type="checkbox" id="cb-facebook" checked> Facebook</label>
+            <label class="cb"><input type="checkbox" id="cb-instagram" checked> Instagram</label>
+            <label class="cb"><input type="checkbox" id="cb-tiktok" checked> TikTok</label>
+            <label class="cb"><input type="checkbox" id="cb-youtube" checked> YouTube</label>
+        </div>
+
+        <div class="section-header" style="margin-top:10px;">
+            <span class="section-title">CONTENT</span>
+        </div>
+        <div class="checkbox-group">
+            <label class="cb"><input type="checkbox" id="cb-blog" checked> Blog</label>
+            <label class="cb"><input type="checkbox" id="cb-email" checked> Email</label>
+            <label class="cb"><input type="checkbox" id="cb-video" checked> Video</label>
+        </div>
+
+        <div class="panel-sep"></div>
+
+        <div class="section-header">
+            <span class="section-title">LOOP MODE</span>
+        </div>
+        <div class="checkbox-group">
+            <label class="cb"><input type="checkbox" id="cb-loop"> Enable Loop (create → post → monitor → learn → repeat)</label>
+        </div>
+        <div id="loop-options" style="display:none;">
+            <label class="field-label">MAX CYCLES</label>
+            <input type="number" id="max-cycles" class="text-input" value="5" min="1" max="50" style="width:100%;">
+            <label class="field-label">MONITOR DELAY (sec)</label>
+            <input type="number" id="cycle-delay" class="text-input" value="15" min="1" max="600" style="width:100%;">
+        </div>
+
+        <div class="panel-sep"></div>
+
+        <div class="section-header">
+            <span class="section-title">OPTIONAL FUNNEL METRICS</span>
+            <span class="section-sub">JSON objects</span>
+        </div>
+
+        <label class="field-label">SITE SESSIONS</label>
+        <input type="text" id="site-sessions" class="text-input" placeholder='{"tiktok":120,"youtube":90}'>
+
+        <label class="field-label">SITE CONVERSIONS</label>
+        <input type="text" id="site-conversions" class="text-input" placeholder='{"tiktok":4,"youtube":2}'>
+
+        <label class="field-label">SITE REVENUE</label>
+        <input type="text" id="site-revenue" class="text-input" placeholder='{"tiktok":320.5,"youtube":180}'>
+
+        <button id="launch-btn" class="launch-btn" onclick="launchCampaign()">
+            <span class="btn-icon">▶</span> LAUNCH CAMPAIGN
+        </button>
+        <button id="stop-btn" class="stop-btn" style="display:none;" onclick="stopCampaign()">
+            ■ STOP LOOP
+        </button>
+
+        <div class="panel-sep"></div>
+        <div class="section-header">
+            <span class="section-title">INTEGRATIONS</span>
+            <button class="mini-btn" onclick="refreshStatus()">REFRESH</button>
+        </div>
+        <div class="integration-list" id="integration-list">
+            <div class="integration-item">
+                <span class="int-dot {% if llm_mode == 'Demo' %}int-dot-warn{% else %}int-dot-on{% endif %}"></span>
+                LLM: {{ llm_mode }}
+            </div>
+            <div class="integration-item"><span class="int-dot int-dot-on"></span> Memory: SQLite</div>
+            <div class="integration-item"><span class="int-dot int-dot-warn"></span> Loading API status...</div>
+        </div>
+    </aside>
+
+    <main class="panel-center">
+        <div class="center-toolbar">
+            <div class="tab-bar" style="overflow-x:auto; flex-wrap:nowrap;">
+                <button class="tab-btn active" data-tab="pipeline" onclick="switchTab('pipeline')">PIPELINE</button>
+                <button class="tab-btn" data-tab="guardrails" onclick="switchTab('guardrails')">GUARDRAILS</button>
+                <button class="tab-btn" data-tab="algorithm" onclick="switchTab('algorithm')">ALGORITHM</button>
+                <button class="tab-btn" data-tab="audience" onclick="switchTab('audience')">AUDIENCE</button>
+                <button class="tab-btn" data-tab="optimization" onclick="switchTab('optimization')">OPTIMIZE</button>
+                <button class="tab-btn" data-tab="research" onclick="switchTab('research')">RESEARCH</button>
+                <button class="tab-btn" data-tab="blog" onclick="switchTab('blog')">BLOG</button>
+                <button class="tab-btn" data-tab="email" onclick="switchTab('email')">EMAIL</button>
+                <button class="tab-btn" data-tab="social" onclick="switchTab('social')">SOCIAL</button>
+                <button class="tab-btn" data-tab="video" onclick="switchTab('video')">VIDEO</button>
+                <button class="tab-btn" data-tab="analytics" onclick="switchTab('analytics')">ANALYTICS</button>
+                <button class="tab-btn" data-tab="learnings" onclick="switchTab('learnings')">LEARNINGS</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span class="cycle-badge" id="cycle-badge" style="display:none;">CYCLE <span id="cycle-num">1</span></span>
+                <span class="run-badge" id="run-badge">IDLE</span>
+            </div>
+        </div>
+
+        <div class="tab-content active" id="tab-pipeline">
+            <div class="conversation" id="conversation">
+                <div class="conv-welcome">
+                    <h2>Marketing Pipeline v3</h2>
+                    <p>Launch a campaign. Enable Loop Mode for continuous optimization.<br>
+                    Pipeline: Guardrails → Algorithm Research → Audience → Optimize → Create → Check → Post → Monitor → Learn → Repeat</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-guardrails"><div class="tab-output" id="out-guardrails"><p class="muted">Brand guardrails will appear here.</p></div></div>
+        <div class="tab-content" id="tab-algorithm"><div class="tab-output" id="out-algorithm"><p class="muted">Algorithm research will appear here.</p></div></div>
+        <div class="tab-content" id="tab-audience"><div class="tab-output" id="out-audience"><p class="muted">Audience profile will appear here.</p></div></div>
+        <div class="tab-content" id="tab-optimization"><div class="tab-output" id="out-optimization"><p class="muted">Optimization brief will appear here.</p></div></div>
+        <div class="tab-content" id="tab-research"><div class="tab-output" id="out-research"><p class="muted">Research will appear here.</p></div></div>
+        <div class="tab-content" id="tab-blog"><div class="tab-output" id="out-blog"><p class="muted">Blog post will appear here.</p></div></div>
+        <div class="tab-content" id="tab-email"><div class="tab-output" id="out-email"><p class="muted">Email will appear here.</p></div></div>
+        <div class="tab-content" id="tab-social"><div class="tab-output" id="out-social"><p class="muted">Structured social packages will appear here.</p></div></div>
+        <div class="tab-content" id="tab-video"><div class="tab-output" id="out-video"><p class="muted">Video script and generation output will appear here.</p></div></div>
+        <div class="tab-content" id="tab-analytics"><div class="tab-output" id="out-analytics"><p class="muted">Performance analytics and funnel metrics will appear here.</p></div></div>
+        <div class="tab-content" id="tab-learnings"><div class="tab-output" id="out-learnings"><p class="muted">Structured learnings will accumulate here across cycles.</p></div></div>
+    </main>
+
+    <aside class="panel-right">
+        <div class="section-header">
+            <span class="section-title">PIPELINE</span>
+            <span class="section-sub" id="run-id-label">no active run</span>
+        </div>
+
+        <div class="pipeline-stage" id="ps-guardrails"><div class="stage-top"><span class="stage-icon">🛡</span><div class="stage-info"><div class="stage-name">GUARDRAILS</div><div class="stage-buzz">Brand Compliance Setup</div></div><span class="stage-status" id="pss-guardrails">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-guardrails"></div></div></div>
+        <div class="pipeline-stage" id="ps-algorithm"><div class="stage-top"><span class="stage-icon">⚙</span><div class="stage-info"><div class="stage-name">ALGORITHM</div><div class="stage-buzz">Platform Algorithm Research</div></div><span class="stage-status" id="pss-algorithm">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-algorithm"></div></div></div>
+        <div class="pipeline-stage" id="ps-audience"><div class="stage-top"><span class="stage-icon">👥</span><div class="stage-info"><div class="stage-name">AUDIENCE</div><div class="stage-buzz">Deep Audience Research</div></div><span class="stage-status" id="pss-audience">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-audience"></div></div></div>
+        <div class="pipeline-stage" id="ps-optimization"><div class="stage-top"><span class="stage-icon">📊</span><div class="stage-info"><div class="stage-name">OPTIMIZE</div><div class="stage-buzz">Content Optimization Brief</div></div><span class="stage-status" id="pss-optimization">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-optimization"></div></div></div>
+        <div class="pipeline-stage" id="ps-research"><div class="stage-top"><span class="stage-icon">🔎</span><div class="stage-info"><div class="stage-name">RESEARCH</div><div class="stage-buzz">Keywords & Angles</div></div><span class="stage-status" id="pss-research">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-research"></div></div></div>
+        <div class="pipeline-stage" id="ps-blog"><div class="stage-top"><span class="stage-icon">📝</span><div class="stage-info"><div class="stage-name">BLOG</div><div class="stage-buzz">SEO Blog Post</div></div><span class="stage-status" id="pss-blog">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-blog"></div></div></div>
+        <div class="pipeline-stage" id="ps-email"><div class="stage-top"><span class="stage-icon">✉</span><div class="stage-info"><div class="stage-name">EMAIL</div><div class="stage-buzz">Marketing Email</div></div><span class="stage-status" id="pss-email">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-email"></div></div></div>
+        <div class="pipeline-stage" id="ps-social"><div class="stage-top"><span class="stage-icon">📱</span><div class="stage-info"><div class="stage-name">SOCIAL</div><div class="stage-buzz">Structured Platform Packages</div></div><span class="stage-status" id="pss-social">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-social"></div></div></div>
+        <div class="pipeline-stage" id="ps-video_script"><div class="stage-top"><span class="stage-icon">🎬</span><div class="stage-info"><div class="stage-name">VIDEO SCRIPT</div><div class="stage-buzz">Short-Form Video Script</div></div><span class="stage-status" id="pss-video_script">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-video_script"></div></div></div>
+        <div class="pipeline-stage" id="ps-guardrail_check"><div class="stage-top"><span class="stage-icon">✅</span><div class="stage-info"><div class="stage-name">COMPLIANCE</div><div class="stage-buzz">Blocking Guardrail Check</div></div><span class="stage-status" id="pss-guardrail_check">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-guardrail_check"></div></div></div>
+        <div class="pipeline-stage" id="ps-video_gen"><div class="stage-top"><span class="stage-icon">🎥</span><div class="stage-info"><div class="stage-name">VIDEO GEN</div><div class="stage-buzz">Live or Mock Video Generation</div></div><span class="stage-status" id="pss-video_gen">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-video_gen"></div></div></div>
+        <div class="pipeline-stage" id="ps-posting"><div class="stage-top"><span class="stage-icon">🚀</span><div class="stage-info"><div class="stage-name">PUBLISH</div><div class="stage-buzz">Post to Platforms</div></div><span class="stage-status" id="pss-posting">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-posting"></div></div></div>
+        <div class="pipeline-stage" id="ps-monitor"><div class="stage-top"><span class="stage-icon">📈</span><div class="stage-info"><div class="stage-name">MONITOR</div><div class="stage-buzz">Performance + Funnel Analysis</div></div><span class="stage-status" id="pss-monitor">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-monitor"></div></div></div>
+        <div class="pipeline-stage" id="ps-learning"><div class="stage-top"><span class="stage-icon">💡</span><div class="stage-info"><div class="stage-name">LEARN</div><div class="stage-buzz">Synthesize & Iterate</div></div><span class="stage-status" id="pss-learning">PENDING</span></div><div class="stage-bar-track"><div class="stage-bar-fill" id="psb-learning"></div></div></div>
+
+        <div class="panel-sep"></div>
+        <div class="section-header"><span class="section-title">PUBLISH STATUS</span></div>
+        <div id="post-results"></div>
+
+        <div class="panel-sep"></div>
+        <div class="section-header"><span class="section-title">RUN METRICS</span></div>
+        <div class="metrics-grid metrics-grid-2x2">
+            <div class="metric-card"><span class="metric-val" id="metric-events">0</span><span class="metric-label">EVENTS</span></div>
+            <div class="metric-card"><span class="metric-val" id="metric-posts">0</span><span class="metric-label">POSTS</span></div>
+            <div class="metric-card"><span class="metric-val" id="metric-learnings">0</span><span class="metric-label">LEARNINGS</span></div>
+            <div class="metric-card"><span class="metric-val metric-reason" id="metric-reason">—</span><span class="metric-label">LAST REASON</span></div>
+        </div>
+    </aside>
+</div>
+
+<footer class="status-bar">
+    <span class="status-text" id="status-text">
+        ORACLE LENS Marketing v3 | LLM: {{ llm_mode }} | Memory: SQLite | Loading integrations...
+    </span>
+</footer>
+
+<script>
+marked.setOptions({ breaks: true, gfm: true });
+
+let currentRunId = null;
+let currentES = null;
+let eventCount = 0;
+let postCount = 0;
+let learningCount = 0;
+let lastReason = '—';
+
+document.getElementById('cb-loop').addEventListener('change', function() {
+    document.getElementById('loop-options').style.display = this.checked ? 'block' : 'none';
+});
+
+function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
+    document.getElementById(`tab-${name}`).classList.add('active');
+}
+
+function renderMd(text) {
+    try { return marked.parse(text); } catch(e) { return escapeHtml(String(text)).replace(/\n/g, '<br>'); }
+}
+function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+function stringifyNice(value) { return typeof value === 'string' ? value : JSON.stringify(value, null, 2); }
+
+function setRunBadge(text, mode) {
+    const el = document.getElementById('run-badge');
+    el.textContent = text;
+    el.className = 'run-badge';
+    if (mode) el.classList.add(mode);
+}
+
+function setStage(name, status) {
+    const el = document.getElementById(`ps-${name}`);
+    const s = document.getElementById(`pss-${name}`);
+    const bar = document.getElementById(`psb-${name}`);
+    if (!el) return;
+    el.className = 'pipeline-stage';
+    if (status === 'active') {
+        el.classList.add('stage-active');
+        s.textContent = 'RUNNING';
+        s.style.color = '';
+        bar.style.transition = 'width 15s ease-out';
+        bar.style.width = '70%';
+    } else if (status === 'blocked') {
+        el.classList.add('stage-blocked');
+        s.textContent = 'BLOCKED';
+        s.style.color = '#ef4444';
+        bar.style.transition = 'width 0.3s';
+        bar.style.width = '100%';
+        setRunBadge('BLOCKED', 'blocked');
+    } else if (status === 'complete') {
+        el.classList.add('stage-complete');
+        s.textContent = 'DONE';
+        s.style.color = '';
+        bar.style.transition = 'width 0.3s';
+        bar.style.width = '100%';
+    }
+}
+
+function resetStages() {
+    const stages = ['guardrails','algorithm','audience','optimization','research','blog','email',
+                    'social','guardrail_check','video_script','video_gen','posting','monitor','learning'];
+    stages.forEach(n => {
+        const el = document.getElementById(`ps-${n}`);
+        if (el) el.className = 'pipeline-stage';
+        const s = document.getElementById(`pss-${n}`);
+        if (s) { s.textContent = 'PENDING'; s.style.color = ''; }
+        const b = document.getElementById(`psb-${n}`);
+        if (b) { b.style.transition = 'none'; b.style.width = '0%'; }
+    });
+}
+
+function resetMetrics() {
+    eventCount = 0;
+    postCount = 0;
+    learningCount = 0;
+    lastReason = '—';
+    updateMetrics();
+}
+
+function updateMetrics() {
+    document.getElementById('metric-events').textContent = String(eventCount);
+    document.getElementById('metric-posts').textContent = String(postCount);
+    document.getElementById('metric-learnings').textContent = String(learningCount);
+    document.getElementById('metric-reason').textContent = lastReason;
+}
+
+function appendConversationBlock(label, bodyHtml) {
+    const conv = document.getElementById('conversation');
+    const block = document.createElement('div');
+    block.className = 'conv-content-block';
+    block.innerHTML = `<div class="conv-content-label">${label}</div><div class="conv-content-body">${bodyHtml}</div>`;
+    conv.appendChild(block);
+    const sep = document.createElement('div');
+    sep.className = 'conv-separator';
+    conv.appendChild(sep);
+    conv.scrollTop = conv.scrollHeight;
+}
+
+function stopCampaign() {
+    if (!currentRunId) return;
+    fetch('/api/campaign/stop', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({run_id: currentRunId})
+    });
+    document.getElementById('stop-btn').innerHTML = '■ STOPPING...';
+}
+
+function campaignDone() {
+    document.getElementById('launch-btn').disabled = false;
+    document.getElementById('launch-btn').innerHTML = '<span class="btn-icon">▶</span> LAUNCH CAMPAIGN';
+    document.getElementById('stop-btn').style.display = 'none';
+    document.getElementById('cycle-badge').style.display = 'none';
+    document.getElementById('run-id-label').textContent = 'no active run';
+    if (lastReason === '—') setRunBadge('IDLE', '');
+    if (currentES) { currentES.close(); currentES = null; }
+    currentRunId = null;
+    refreshStatus();
+}
+
+function safeParseObject(value) {
+    const trimmed = (value || '').trim();
+    if (!trimmed) return {};
+    const parsed = JSON.parse(trimmed);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Expected a JSON object');
+    }
+    return parsed;
+}
+
+async function refreshStatus() {
+    try {
+        const res = await fetch('/api/social/status');
+        const data = await res.json();
+        const integrations = [
+            ['facebook', 'Facebook'],
+            ['instagram', 'Instagram'],
+            ['tiktok', 'TikTok'],
+            ['youtube', 'YouTube'],
+            ['video_generation', 'Video Gen']
+        ];
+
+        const list = document.getElementById('integration-list');
+        list.innerHTML = `
+            <div class="integration-item">
+                <span class="int-dot {{ 'int-dot-warn' if llm_mode == 'Demo' else 'int-dot-on' }}"></span>
+                LLM: {{ llm_mode }}
+            </div>
+            <div class="integration-item"><span class="int-dot int-dot-on"></span> Memory: SQLite</div>
+        `;
+
+        integrations.forEach(([key, label]) => {
+            const info = data[key] || {};
+            const dotClass = info.configured ? 'int-dot-on' : 'int-dot-warn';
+            const suffix = info.configured ? 'Configured' : 'Simulated';
+            list.insertAdjacentHTML('beforeend', `
+                <div class="integration-item">
+                    <span class="int-dot ${dotClass}"></span>
+                    ${label}: ${suffix}
+                </div>
+            `);
+        });
+
+        const liveBits = integrations.map(([key, label]) => {
+            const info = data[key] || {};
+            return `${label}: ${info.configured ? 'Configured' : 'Simulated'}`;
+        }).join(' | ');
+        document.getElementById('status-text').textContent =
+            `ORACLE LENS Marketing v3 | LLM: {{ llm_mode }} | Memory: SQLite | ${liveBits}`;
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+function launchCampaign() {
+    const summary = document.getElementById('summary').value.trim();
+    if (!summary) { alert('Enter a marketing brief.'); return; }
+
+    let siteSessions = {}, siteConversions = {}, siteRevenue = {};
+    try {
+        siteSessions = safeParseObject(document.getElementById('site-sessions').value);
+        siteConversions = safeParseObject(document.getElementById('site-conversions').value);
+        siteRevenue = safeParseObject(document.getElementById('site-revenue').value);
+    } catch (e) {
+        alert('Optional funnel metric fields must be valid JSON objects.');
+        return;
+    }
+
+    const btn = document.getElementById('launch-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spinner"></span> RUNNING...';
+    setRunBadge('RUNNING', 'running');
+
+    const conv = document.getElementById('conversation');
+    conv.innerHTML = '';
+    document.getElementById('post-results').innerHTML = '';
+    resetStages();
+    resetMetrics();
+
+    ['guardrails','algorithm','audience','optimization','research','blog','email','social','video','analytics','learnings'].forEach(t => {
+        const el = document.getElementById(`out-${t}`);
+        if (el) el.innerHTML = '<p class="muted">Waiting...</p>';
+    });
+
+    const loopEnabled = document.getElementById('cb-loop').checked;
+    if (loopEnabled) {
+        document.getElementById('stop-btn').style.display = 'block';
+        document.getElementById('stop-btn').innerHTML = '■ STOP LOOP';
+    }
+
+    const platforms = [];
+    if (document.getElementById('cb-facebook').checked) platforms.push('facebook');
+    if (document.getElementById('cb-instagram').checked) platforms.push('instagram');
+    if (document.getElementById('cb-tiktok').checked) platforms.push('tiktok');
+    if (document.getElementById('cb-youtube').checked) platforms.push('youtube');
+
+    let promptOverrides = {};
+    try {
+        promptOverrides = safeParseObject(document.getElementById('prompt-overrides').value);
+    } catch (e) {
+        alert('Prompt overrides must be a valid JSON object.');
+        return;
+    }
+
+    const payload = {
+        summary,
+        target_audience: document.getElementById('target-audience').value.trim(),
+        campaign_context: document.getElementById('campaign-context').value.trim(),
+        guardrail_overrides: document.getElementById('guardrail-overrides').value.trim(),
+        video_context: document.getElementById('video-context').value.trim(),
+        video_duration: document.getElementById('video-duration').value.trim(),
+        video_format: document.getElementById('video-format').value.trim(),
+        prompt_overrides: promptOverrides,
+        platforms,
+        generate_blog: document.getElementById('cb-blog').checked,
+        generate_email: document.getElementById('cb-email').checked,
+        generate_video: document.getElementById('cb-video').checked,
+        loop_enabled: loopEnabled,
+        max_cycles: parseInt(document.getElementById('max-cycles').value) || 5,
+        cycle_delay: parseInt(document.getElementById('cycle-delay').value) || 15,
+        site_sessions: siteSessions,
+        site_conversions: siteConversions,
+        site_revenue: siteRevenue,
+    };
+
+    fetch('/api/campaign', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+    }).then(r => r.json()).then(result => {
+        currentRunId = result.run_id;
+        document.getElementById('run-id-label').textContent = result.run_id;
+        const es = new EventSource(`/api/campaign/stream?run_id=${result.run_id}`);
+        currentES = es;
+
+        es.addEventListener('stage', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            setStage(d.name, d.status);
+            if (d.status === 'active' && d.label) {
+                const div = document.createElement('div');
+                div.className = 'conv-system';
+                div.innerHTML = `<span class="sys-arrow">▶</span> ${escapeHtml(d.label)}`;
+                conv.appendChild(div);
+                conv.scrollTop = conv.scrollHeight;
+            }
+        });
+
+        es.addEventListener('content', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            appendConversationBlock(d.stage.toUpperCase().replace(/_/g, ' '), renderMd(d.text));
+
+            const tabMap = {
+                guardrails:'guardrails',
+                algorithm:'algorithm',
+                audience:'audience',
+                optimization:'optimization',
+                research:'research',
+                blog:'blog',
+                email:'email',
+                social:'social',
+                video_script:'video',
+                video_gen:'video',
+                analytics:'analytics',
+                learnings:'learnings',
+                guardrail_check:'guardrails'
+            };
+            const tabName = tabMap[d.stage];
+            if (tabName) {
+                const outEl = document.getElementById(`out-${tabName}`);
+                if (outEl) {
+                    if (['video_gen', 'guardrail_check', 'analytics', 'learnings'].includes(d.stage)) {
+                        outEl.innerHTML += '<hr>' + renderMd(d.text);
+                    } else {
+                        outEl.innerHTML = renderMd(d.text);
+                    }
+                }
+            }
+        });
+
+        es.addEventListener('cycle_start', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            document.getElementById('cycle-badge').style.display = 'inline-block';
+            document.getElementById('cycle-num').textContent = d.cycle;
+            ['audience','optimization','research','blog','email','social','guardrail_check',
+             'video_script','video_gen','posting','monitor','learning'].forEach(n => {
+                const el = document.getElementById(`ps-${n}`);
+                if (el) el.className = 'pipeline-stage';
+                const s = document.getElementById(`pss-${n}`);
+                if (s) { s.textContent = 'PENDING'; s.style.color = ''; }
+                const b = document.getElementById(`psb-${n}`);
+                if (b) { b.style.transition = 'none'; b.style.width = '0%'; }
+            });
+            const div = document.createElement('div');
+            div.className = 'conv-cycle-marker';
+            div.innerHTML = `🔄 CYCLE ${d.cycle}${d.loop ? ` / ${d.max}` : ''}`;
+            conv.appendChild(div);
+            conv.scrollTop = conv.scrollHeight;
+        });
+
+        es.addEventListener('cycle_end', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            const div = document.createElement('div');
+            div.className = 'conv-cycle-end';
+            div.innerHTML = `✅ Cycle ${d.cycle} complete`;
+            conv.appendChild(div);
+            conv.scrollTop = conv.scrollHeight;
+        });
+
+        es.addEventListener('posted', function(e) {
+            eventCount += 1;
+            postCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            const pr = document.getElementById('post-results');
+            const card = document.createElement('div');
+            card.className = 'post-card';
+            card.innerHTML = `
+                <div class="post-platform">${escapeHtml(String(d.platform || '').toUpperCase())}${d.cycle ? ' C' + d.cycle : ''}</div>
+                <div class="post-status">${escapeHtml(d.status || '')}</div>
+                <div class="post-url">${escapeHtml(d.url || '')}</div>
+                <div class="post-note">${escapeHtml((d.package && d.package.caption) ? d.package.caption.slice(0, 120) : (d.note || ''))}</div>
+            `;
+            pr.prepend(card);
+
+            const div = document.createElement('div');
+            div.className = 'conv-posted';
+            div.innerHTML = `🚀 Posted to <strong>${escapeHtml(d.platform)}</strong>: ${escapeHtml(d.url || '')}`;
+            conv.appendChild(div);
+            conv.scrollTop = conv.scrollHeight;
+
+            const outEl = document.getElementById('out-social');
+            if (outEl && d.package) {
+                outEl.innerHTML += '<hr><pre>' + escapeHtml(JSON.stringify(d.package, null, 2)) + '</pre>';
+            }
+        });
+
+        es.addEventListener('monitoring', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            const s = document.getElementById('pss-monitor');
+            if (s) { s.textContent = `${d.seconds_remaining}s`; s.style.color = '#f59e0b'; }
+        });
+
+        es.addEventListener('learning', function(e) {
+            eventCount += 1;
+            learningCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            const outEl = document.getElementById('out-learnings');
+            if (outEl) {
+                const existing = outEl.querySelector('.muted');
+                if (existing) outEl.innerHTML = '';
+                outEl.innerHTML += `<div class="learning-card"><div class="learning-cycle">CYCLE ${d.cycle}</div><pre>${escapeHtml(stringifyNice(d.text))}</pre></div>`;
+            }
+        });
+
+        es.addEventListener('guardrail_alert', function(e) {
+            eventCount += 1;
+            updateMetrics();
+            const d = JSON.parse(e.data);
+            const div = document.createElement('div');
+            div.className = 'conv-guardrail-alert';
+            div.innerHTML = `⚠ GUARDRAIL: ${escapeHtml(d.message)}`;
+            conv.appendChild(div);
+            conv.scrollTop = conv.scrollHeight;
+        });
+
+        es.addEventListener('done', function(e) {
+            eventCount += 1;
+            const d = JSON.parse(e.data);
+            lastReason = d.reason || 'done';
+            updateMetrics();
+            es.close();
+            const div = document.createElement('div');
+            div.className = 'conv-done';
+            div.innerHTML = `✅ Campaign complete — ${d.total_cycles} cycle(s) in ${d.elapsed}s (${escapeHtml(d.reason)})`;
+            conv.appendChild(div);
+            conv.scrollTop = conv.scrollHeight;
+            campaignDone();
+        });
+
+        es.onerror = function() {
+            es.close();
+            campaignDone();
+        };
+    }).catch(err => {
+        alert('Failed to launch campaign.');
+        console.error(err);
+        campaignDone();
+    });
+}
+
+refreshStatus();
+updateMetrics();
+</script>
+</body>
+</html>
